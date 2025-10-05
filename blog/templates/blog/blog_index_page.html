@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% load wagtailcore_tags %}
+
+{% block body_class %}template-blogindexpage{% endblock %}
+
+{% block content %}
+    <h1>{{ page.title }}</h1>
+
+    <div class="intro">{{ page.intro|richtext }}</div>
+
+    <ul>
+        {% for post in blogpages %}
+        <li>
+            <a href="{% pageurl post %}">{{ post.title }}</a>
+            <br>
+            {{ post.specific.intro }}
+        </li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}
